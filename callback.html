@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>ClipKartell Studio – TikTok-Anmeldung</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>TikTok-Anmeldung</h1>
+  <p id="msg">Weiterleitung zu deiner lokalen ClipKartell Studio …</p>
+  <p><a id="link" href="#" hidden>Falls nichts passiert: hier klicken</a></p>
+  <p class="small">Diese Seite speichert nichts. Sie gibt den einmaligen Anmeldecode von TikTok nur an die
+    ClipKartell Studio auf deinem eigenen Rechner weiter (TikTok erlaubt als Rücksprungadresse nur https-Seiten).</p>
+</main>
+<script>
+  // Address of the local ClipKartell Studio. Change it if your app runs on another port (CLIPENGINE_PUBLIC_BASE_URL).
+  var APP = "http://127.0.0.1:8420";
+  var q = new URLSearchParams(location.search);
+  var out = new URLSearchParams();
+  ["code", "state", "error", "error_description", "scopes"].forEach(function (k) {
+    if (q.has(k)) out.set(k, q.get(k));
+  });
+  var msg = document.getElementById("msg");
+  if (!out.has("state")) {
+    msg.textContent = "Kein Anmeldevorgang erkannt. Starte die Verbindung in ClipKartell Studio unter „Accounts“.";
+  } else {
+    var target = APP + "/api/oauth/tiktok/callback?" + out.toString();
+    var a = document.getElementById("link");
+    a.href = target;
+    a.hidden = false;
+    location.replace(target);
+  }
+</script>
+</body>
+</html>
